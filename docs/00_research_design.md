@@ -1,6 +1,8 @@
 # Research design: topic models for the PPGNano corpus
 
-Written 2026-11-18, before any modeling code. It records what the literature says, what was decided and why, so the paper's background and methodology can be written from it. Decisions taken with Luiz on the same day: the paper targets a scientometrics journal (English, author-year references), and topic quality is judged by automatic metrics plus language-model raters, with the human questionnaire left as future work (its material is still exported).
+Written 2026-11-18, before any modeling code. It records what the literature says, what was decided and why, so the paper's background and methodology can be written from it. Decisions taken with Luiz on the same day: the paper targets a scientometrics journal (English, author-year references), and topic quality is judged by automatic metrics plus language-model raters, with the human questionnaire left as future work (its material is still exported to `validation/` by notebook 07).
+
+Target format, Scientometrics (Springer), as far as checked on 2026-11-18: abstract of 150 to 250 words without undefined abbreviations or references; references cited by name and year, listed alphabetically following APA 7, with DOIs as full links. Keywords and the declarations block still to be checked on the submission page before writing.
 
 ## 1. Starting point
 
@@ -49,7 +51,7 @@ Left out: CTM and ETM (neural models that need far more than 244 documents to tr
 | iii | Coverage | Share of works assigned to a topic (outliers excluded) | |
 | iv | Document grouping | Silhouette in an embedding space the models did not use (SPECTER2) | Rousseeuw (1987); Singh et al. (2023) |
 | v | Stability | Mean adjusted Rand index between runs with 5 seeds | Hosseiny Marani; Baumer (2023); Hubert; Arabie (1985) |
-| vi | Interpretability | Two local language models rate each topic's words (3-point scale) and do word intrusion; their agreement by Krippendorff's alpha | Stammbach et al. (2023); Hoyle et al. (2021); Hayes; Krippendorff (2007) |
+| vi | Interpretability | Two local language models from different families (Qwen3-14B, Gemma 4) rate each topic's 10 words on the 3-point scale of Stammbach et al. (2023), with their prompt; their agreement by Krippendorff's ordinal alpha | Stammbach et al. (2023); Hoyle et al. (2021); Hayes; Krippendorff (2007) |
 | vii | External agreement | Adjusted mutual information with OpenAlex subfields and with the main supervisor | Vinh; Epps; Bailey (2009) |
 
 Notes:
@@ -57,7 +59,10 @@ Notes:
 - The silhouette uses SPECTER2, not BGE-M3, because BERTopic and Top2Vec cluster BGE-M3 vectors and would be favored. This follows the pipeline rule of validating with signals the method did not use.
 - For TopicGPT and OpenAlex, which give labels rather than word lists, the top words of each group come from class-based TF-IDF over its works, the same procedure BERTopic uses.
 - Number of topics: LDA, NMF and FASTopic are run for K from 5 to 30; BERTopic and Top2Vec over minimum cluster sizes; TopicGPT finds its own. Each model is reported at its best setting by a rule fixed in advance (highest NPMI among settings with diversity at least 0.7), and all models are also compared at one common K so the conclusion does not depend on K.
-- Tuning uses only automatic metrics and a fixed grid; the chosen model is frozen before the language-model raters and the OpenAlex comparison.
+- Tuning uses only automatic metrics and a fixed grid; the chosen model is frozen before the OpenAlex comparison.
+- Final model (added 2026-11-18, before any result): every model at its chosen setting is ranked on each criterion where higher is better (coverage, NPMI, C_V, diversity, silhouette, stability, rating, supervisor agreement), with equal weights; the lowest mean rank wins. The frozen run is the seed of that setting with the highest mean adjusted Rand index to the other seeds, the most typical run.
+- Word intrusion with language models (Stammbach et al., 2023, second task) was left out: it needs sampled intruder words and more runs, and the rating task alone was the one they found closest to human ratings.
+- TopicGPT is run with the authors' prompts and a local model instead of the official package, whose dependencies (vLLM, cloud SDKs) would replace the torch version used by the rest of the project (details in `docs/04_topicgpt.md`).
 
 ## 5. OpenAlex: classifier and local versus global
 
