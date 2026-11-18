@@ -1,0 +1,55 @@
+# 02 Corpus
+
+Notebook: `02_corpus.ipynb`. Input: `data/astas.duckdb` (table `paper`, collection '280'). Output: `data/corpus.jsonl`, one line per work. Run: 2026-11-18.
+
+## What was done
+
+1. The 244 works of the Nanosciences program were read from the database in read-only mode, ordered by defense date and handle.
+2. Year and period were taken from the defense date. Periods: 2008 to 2014 (76 works, master's only), 2015 to 2020 (84 works, 27 theses), 2021 to 2026 (82 works, 37 theses). The 2 works without a defense date stay in the corpus and are left out only of the time plots.
+3. The main supervisor is the first name in 'supervisors'.
+4. The modeling text is the English abstract, with whitespace normalized and nothing else changed.
+5. For the bag-of-words models and the coherence metrics, each abstract became a list of tokens:
+   - spaCy 'en_core_web_sm' lemmas, lowercase, alphabetic, at least 3 letters, not English stopwords;
+   - only nouns, proper nouns and adjectives;
+   - two lists removed, academic words and generic adjectives (below);
+   - pairs of lemmas that often appear together were joined with gensim Phrases (at least 5 occurrences, score threshold 10), e.g. 'zeta_potential'.
+
+## Why the English abstract
+
+All 244 works have one, against 243 in Portuguese; titles exist only in Portuguese (1 English title); keywords are too sparse (about 80% used by one work, pipeline paper). One language avoids the split of the same concept into two topics seen in the qualification run of April 2026 ('nanopartícula' and 'nanoparticle'). It is also the language of the OpenAlex classifier's training data and of the embedding models.
+
+Alternatives not taken: Portuguese abstracts (one missing, fewer resources for lemmas and embeddings); both languages with a multilingual model (the split problem); machine translation of titles (adds a model whose errors would be hard to separate from the topic models'). The Portuguese abstracts stay available for a later check.
+
+## Word lists removed
+
+Academic words: study, result, work, use, method, methodology, analysis, objective, aim, purpose, research, thesis, dissertation, chapter, paper, data, approach, context, conclusion, finding, hypothesis, evaluation, present, development.
+
+Generic adjectives: high, low, different, possible, significant, new, great, good, important, main, various, several, able, better, best, relevant, large, small, same, other, certain, general, specific, total, higher, lower.
+
+Before removal, 'study' appeared in 179 of the 244 abstracts, 'result' in 162, 'work' and 'use' in 114, 'high' in 123. The lists only cover words about the writing; domain words that are frequent ('treatment', 'cell', 'drug', 'nanoparticle') stay, and the vectorizers of the next stage remove words that appear in more than half of the works.
+
+## Two-word terms
+
+278 pairs were joined. The most frequent: zeta_potential (77 occurrences), cell_viability (67), carbon_nanotube (52), antimicrobial_activity (52), anti_inflammatory (51), free_form (48), essential_oil (48), graphene_oxide (48), antioxidant_activity (44), polydispersity_index (44), oxidative_stress (41), safety_profile (39).
+
+## Overview of the corpus
+
+Word counts follow the pipeline paper so both papers report the same numbers: totals and distinct words count sequences of letters (accents included), and the median per abstract splits on spaces.
+
+| Measure | Value |
+|---|---|
+| Works | 244 (180 dissertations, 64 theses) |
+| Words in the abstracts | 86,831 |
+| Median words per abstract | 342 (from 113 to 821) |
+| Distinct words | 6,997 |
+| Tokens after preprocessing | 31,403 |
+| Distinct tokens | 4,870 |
+| Distinct tokens in at least 2 works | 2,465 |
+
+The median abstract grew from 297.5 words (2008 to 2014) to 339 (2015 to 2020) and 388 (2021 to 2026).
+
+## Environment
+
+- Date: 2026-11-18
+- Machine: Intel i7-13700, RTX A4000 16 GB, WSL2, 7.8 GB RAM
+- Python 3.12.16; duckdb 2.0.0; pandas 3.1.1; spacy 3.8.18 with en_core_web_sm 3.8.0; gensim 4.4.0
