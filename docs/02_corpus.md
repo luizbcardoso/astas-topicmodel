@@ -1,6 +1,6 @@
 # 02 Corpus
 
-Notebook: `02_corpus.ipynb`. Input: `data/astas.duckdb` (table `paper`, collection '280'). Output: `data/corpus.jsonl`, one line per work. Run: 2026-11-18.
+Notebook: `02_corpus.ipynb`, rules in `preprocess.py`. Input: `data/astas.duckdb` (table `paper`, collection '280'). Outputs: `data/corpus_en.jsonl` (English abstracts, main input) and `data/corpus_pt.jsonl` (Portuguese abstracts), one line per work, and `data/preprocess_en.pkl` / `data/preprocess_pt.pkl` (spelling map and two-word pairs, reused by the reference corpora). The full-text input is built by notebook 02b (`docs/02b_fulltext.md`). Run: 2026-11-18; the Portuguese corpus and the module were added the same evening.
 
 ## What was done
 
@@ -53,8 +53,26 @@ Word counts follow the pipeline paper so both papers report the same numbers: to
 
 The median abstract grew from 297.5 words (2008 to 2014) to 339 (2015 to 2020) and 388 (2021 to 2026).
 
+## Portuguese abstracts (added 2026-11-18)
+
+Luiz asked whether the language changes the topics. The 243 works with a Portuguese abstract form a second input, processed by the same rules with spaCy 'pt_core_news_sm' and Portuguese lists of academic words (estudo, resultado, trabalho, objetivo, pesquisa, tese, dissertação, figura, tabela...) and generic adjectives (alto, baixo, diferente, novo, grande...). The rules moved to `preprocess.py` so both languages, the full texts and the reference corpora are treated alike; the English tokens were checked to be identical before and after the move.
+
+| Measure | English | Portuguese |
+|---|---|---|
+| Works | 244 | 243 |
+| Words (letter sequences) | 86,831 | 91,591 |
+| Median words per abstract | 342 | 366 |
+| Distinct words | 6,997 | 8,591 |
+| Lemmas kept | 34,402 | 32,906 |
+| Spellings unified (occurrences) | 57 (115) | 81 (172) |
+| Two-word terms | 278 | 254 |
+| Tokens after preprocessing | 31,381 | 29,997 |
+| Distinct tokens in at least 2 works | 2,449 | 2,494 |
+
+Both columns of words reproduce Table 4 of the pipeline paper. The Portuguese model is weaker on domain words: it lemmatizes 'zeta' to 'zeto' (so 'potencial_zeto') and puts adjectives in the masculine ('atividade_antimicrobiano'). The tokens stay consistent, since the same word always gets the same lemma, but they read worse in topic lists. A larger Portuguese model was not tried.
+
 ## Environment
 
 - Date: 2026-11-18
 - Machine: Intel i7-13700, RTX A4000 16 GB, WSL2, 7.8 GB RAM
-- Python 3.12.16; duckdb 2.0.0; pandas 3.1.1; spacy 3.8.18 with en_core_web_sm 3.8.0; gensim 4.4.0
+- Python 3.12.16; duckdb 2.0.0; pandas 3.1.1; spacy 3.8.18 with en_core_web_sm 3.8.0 and pt_core_news_sm 3.8.0; gensim 4.4.0
