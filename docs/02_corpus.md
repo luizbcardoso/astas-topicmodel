@@ -12,6 +12,7 @@ Notebook: `02_corpus.ipynb`. Input: `data/astas.duckdb` (table `paper`, collecti
    - spaCy 'en_core_web_sm' lemmas, lowercase, alphabetic, at least 3 letters, not English stopwords;
    - only nouns, proper nouns and adjectives;
    - two lists removed, academic words and generic adjectives (below);
+   - one spelling per word: when a word and the same word without its final 's' both occur, both take the more frequent spelling (below);
    - pairs of lemmas that often appear together were joined with gensim Phrases (at least 5 occurrences, score threshold 10), e.g. 'zeta_potential'.
 
 ## Why the English abstract
@@ -28,9 +29,13 @@ Generic adjectives: high, low, different, possible, significant, new, great, goo
 
 Before removal, 'study' appeared in 179 of the 244 abstracts, 'result' in 162, 'work' and 'use' in 114, 'high' in 123. The lists only cover words about the writing; domain words that are frequent ('treatment', 'cell', 'drug', 'nanoparticle') stay, and the vectorizers of the next stage remove words that appear in more than half of the works.
 
+## One spelling per word
+
+spaCy leaves some domain plurals untouched when it tags them as proper nouns ('nanoparticles' beside 'nanoparticle', 'carbon nanotubes' beside 'carbon nanotube') and cuts the final 's' of some Latin names ('phosphorus' became 'phosphoru'). The rule above unified 57 words, 115 occurrences (0.4% of the tokens), e.g. cells to cell, liposomes to liposome, cnts to cnt, phosphoru to phosphorus. It favors frequency, not correctness, so a few species names keep the shortened form ('albican', 'faecali'), and one pair is a false match ('mas', an abbreviation, became 'mass'); both effects are too small to change a topic. A domain lemmatizer such as scispaCy was not added for 115 occurrences.
+
 ## Two-word terms
 
-278 pairs were joined. The most frequent: zeta_potential (77 occurrences), cell_viability (67), carbon_nanotube (52), antimicrobial_activity (52), anti_inflammatory (51), free_form (48), essential_oil (48), graphene_oxide (48), antioxidant_activity (44), polydispersity_index (44), oxidative_stress (41), safety_profile (39).
+278 pairs were joined (after the spelling rule, so 'carbon_nanotube' counts 61). The most frequent: zeta_potential (77 occurrences), cell_viability (67), carbon_nanotube (61), antimicrobial_activity (52), anti_inflammatory (51), free_form (48), essential_oil (48), graphene_oxide (48), antioxidant_activity (44), polydispersity_index (44), oxidative_stress (41), safety_profile (39).
 
 ## Overview of the corpus
 
@@ -42,9 +47,9 @@ Word counts follow the pipeline paper so both papers report the same numbers: to
 | Words in the abstracts | 86,831 |
 | Median words per abstract | 342 (from 113 to 821) |
 | Distinct words | 6,997 |
-| Tokens after preprocessing | 31,403 |
-| Distinct tokens | 4,870 |
-| Distinct tokens in at least 2 works | 2,465 |
+| Tokens after preprocessing | 31,381 |
+| Distinct tokens | 4,812 |
+| Distinct tokens in at least 2 works | 2,449 |
 
 The median abstract grew from 297.5 words (2008 to 2014) to 339 (2015 to 2020) and 388 (2021 to 2026).
 
