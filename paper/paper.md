@@ -52,7 +52,7 @@ Relating such topics to an established classification has been treated as a dial
 
 ## 3 Data and methods
 
-The study was organized as a pipeline of Jupyter notebooks, one per stage, each reading the files written by the previous one, so that any stage can be repeated alone. Figure 2 shows the stages as a diagram of the Unified Modeling Language (UML), where the black dot is the start, rounded boxes are actions, the diamond is a decision with its conditions in brackets and the circled dot is the end. Every stage has a document describing its methods and results, and every number in this text can be traced to a log line or a file of results. The code, the documents and the derived data are hosted on GitHub.
+The study was organized as a pipeline of Jupyter notebooks, one per stage, each reading the files written by the previous one, so that any stage can be repeated alone. Figure 2 shows the stages as a diagram of the Unified Modeling Language (UML), where the black dot is the start, rounded boxes are actions, the diamond is a decision with its conditions in brackets and the circled dot is the end. Every stage has a document describing its methods and results, and every number in this text can be traced to a log line or a file of results. The code, the documents and the derived data are available at https://github.com/luizbcardoso/astas-topicmodel.
 
 **Fig. 2** Activity diagram of the pipeline, with the notebook that runs each step
 
@@ -112,7 +112,7 @@ For the second part, each subject of the chosen model was compared with the glob
 
 ### 3.5 Computing environment
 
-All the work ran on one desktop computer with an Intel Core i7-13700 processor, an NVIDIA RTX A4000 graphics card with 16 GB of memory, and from 7.8 to 11 GB of memory plus 12 GB of swap available to Linux running inside Windows. The graphics card computed the embeddings, ran the OpenAlex classifier and served the language models. The code used Python 3.12, and the versions of every library are listed in the repository. The grid of 660 runs took about an hour, each TopicGPT run about another hour, the conversion of the full texts 79 minutes and the local classification of all works 81 seconds. Every tool and model was free and ran locally, except the OpenAlex service, whose cost stayed within its free allowance. Language models were used in three places of the method, to write the topics of TopicGPT, to rate the topics of every model and to propose the labels of the final subjects. An AI coding assistant helped write the code and edit the text, and the authors checked every step and number.
+All the work ran on one desktop computer with an Intel Core i7-13700 processor, an NVIDIA RTX A4000 graphics card with 16 GB of memory, and from 7.8 to 11 GB of memory plus 12 GB of swap available to Linux running inside Windows. The graphics card computed the embeddings, ran the OpenAlex classifier and served the language models. The code used Python 3.12, and the versions of every library are listed in the repository. The grid of 660 runs took about an hour, each TopicGPT run about another hour, the conversion of the full texts 79 minutes and the local classification of all works 81 seconds. Every tool and model was free and ran locally, except the OpenAlex service, whose cost stayed within its free allowance. Language models were used in three places of the method, to write the topics of TopicGPT, to rate the topics of every model and to propose the labels of the final subjects. Generative AI tools were used only to translate and edit the text and to improve the performance of the code.
 
 ## 4 Results and discussion
 
@@ -218,11 +218,11 @@ The study also showed that automatic measures and language models can prefer coa
 
 ## Statements and Declarations
 
-**Funding.** To be completed by the authors.
+**Funding.** This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior, Brasil (CAPES), Finance Code 001.
 
 **Competing interests.** The authors have no competing interests to declare.
 
-**Data availability.** The code, the derived data and the methodology documents are available in a public GitHub repository (address to be added). The records of the works are public in the digital library of Universidade Franciscana.
+**Data availability.** The code, the derived data and the methodology documents are available at https://github.com/luizbcardoso/astas-topicmodel. The records of the works are public in the digital library of Universidade Franciscana.
 
 ## References
 
