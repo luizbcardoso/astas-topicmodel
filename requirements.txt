@@ -151,3 +151,6 @@ weasel==1.0.1
 webencodings==0.6.1
 wordcloud==1.9.6
 wrapt==2.5.2
+pymupdf4llm==2.1
+pymupdf==2.1
+pt_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl

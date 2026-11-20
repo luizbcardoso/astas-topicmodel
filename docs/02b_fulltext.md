@@ -1,10 +1,10 @@
 # 02b Full texts
 
-Notebook: `02b_fulltext.ipynb`. Inputs: `data/astas.duckdb` (file list of each work), `data/corpus_en.jsonl`. Outputs: `data/pdf/` (one PDF per file), `data/pdf_downloads.csv`, `data/markdown/` (one Markdown file per work), `data/fulltext_sections.jsonl`, `data/corpus_fulltext.jsonl`, `data/preprocess_fulltext.pkl`. Run: 2026-11-18.
+Notebook `02b_fulltext.ipynb`. Inputs: `data/astas.duckdb` (file list of each work), `data/corpus_en.jsonl`. Outputs: `data/pdf/` (one PDF per file), `data/pdf_downloads.csv`, `data/markdown/` (one Markdown file per work), `data/fulltext_sections.jsonl`, `data/corpus_fulltext.jsonl`, `data/preprocess_fulltext.pkl`. Run: 2026-11-18.
 
 ## Why
 
-The abstracts are short (median 342 words in English) and follow a formula: context, objective, methods, results. Luiz asked whether the full texts would give better topics. Whole theses (median of about 14 thousand words from the introduction to the end of the conclusion) are dominated by methods, results and reviews of literature, full of technical detail and citations. The introduction and the conclusion state the problem and what was found in the authors' words, so they were taken as a third input, longer than the abstract but still about the subject.
+The abstracts are short (median 342 words in English) and formulaic. Luiz asked whether the full texts would give better topics. Whole theses (median of about 14 thousand words from introduction to conclusion) are dominated by methods, results and literature reviews, full of detail and citations. The introduction and the conclusion state the problem and the findings in the authors' words, so they became a third input, longer than the abstract but still about the subject.
 
 ## Steps and counts
 

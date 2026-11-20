@@ -6,7 +6,7 @@
 
 Artigo 1 left us with 244 clean works but showed that keywords cannot say what the program studies. So we let the computer group the works by the words of their texts (topic modeling). We tried one model of each family, measured all of them the same way, kept the best, and then asked: where do these local topics sit in the world's research (OpenAlex), and do they move with the world over time?
 
-![Pipeline](r1_pipeline.png)
+![Pipeline](../images/diagram1_graphical_abstract.png)
 
 ## 2. The general approach
 
@@ -17,7 +17,7 @@ Artigo 1 left us with 244 clean works but showed that keywords cannot say what t
 
 ## 3. Which model?
 
-![Models](r2_models.png)
+![Models](../images/fig01_measures_by_topics.png)
 
 | Model | Verdict | Why |
 |---|---|---|
@@ -44,7 +44,7 @@ Artigo 1 left us with 244 clean works but showed that keywords cannot say what t
 ![Topics over time](../images/fig03_topics_by_period.png)
 
 - **15 readable lines** (labels by an LLM, checked against the top words), e.g. nanoemulsions and essential oils (32 works), carbon nanotubes (23), graphene–molecule interactions (20), topical nanocapsules (18), radiation-shielding nanocomposites (17).
-- **The free local OpenAlex classifier matches the paid API in 235 of 244 works (96%).** The API part (244 tagging calls + trend counts) cost about US$2.5, all inside the free daily allowance of the two test keys.
+- **The free local OpenAlex classifier matches the paid API in 235 of 244 works (96%).** The API part (244 tagging calls + trend counts) cost about US$2.5, all inside the free daily allowance of one key, waiting for the daily reset when it ran out.
 - **The 244 works spread over 92 OpenAlex topics in 17 fields.** OpenAlex has no "nanoscience" field, so the program appears as materials + pharmacology + medicine + engineering.
 - **Local vs OpenAlex agreement is moderate** (AMI 0.34 for NMF). Some lines map cleanly (topical formulations → "Transdermal Drug Delivery", 94% of works; adsorption → "Pollutant removal", 79%). Others spread over 10 or more OpenAlex topics (essential oils: 19). In 9 of 15 lines, the main OpenAlex topic is also among the 10 closest by meaning.
 

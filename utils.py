@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import sys
@@ -29,3 +30,22 @@ def get_logger(name: str) -> logging.Logger:
         logger.propagate = False
 
     return logger
+
+
+def read_jsonl(path):
+    rows = []
+    with open(path, encoding='utf-8') as file:
+        for line in file:
+            rows.append(json.loads(line))
+    return rows
+
+
+def openalex_api_key(path='.env'):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as file:
+        for line in file:
+            name, separator, value = line.strip().partition('=')
+            if separator and name.strip() == 'OPENALEX_API_KEY':
+                return value.strip().strip('"').strip("'")
+    return None

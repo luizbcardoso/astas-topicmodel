@@ -38,7 +38,7 @@ The code exists to produce defensible results for a paper. It must be clean, rea
 ## 4. Figures
 
 - Saved to `images/` as **svg and png, dpi 200**, with `bbox_inches='tight'`; `svg.fonttype = 'none'`.
-- Drawn at print size: 16 cm (6.3 in) wide for a single column, 9 to 10 pt, so they are inserted at 100%. **The figure font is the body font of the journal template** (Times New Roman for Disciplinarum Scientia); if the template changes, change the font in the figure code and regenerate. No title inside the picture.
+- Drawn at print size: 16 cm (6.3 in) wide for a single column, 9 to 10 pt, so they are inserted at 100%. **The figure font is the body font of the journal template** (Times New Roman for Disciplinarum Scientia; Arial or Helvetica, 8 to 12 pt, for Springer journals such as Scientometrics); if the template changes, change the font in the figure code and regenerate. No title inside the picture.
 - Rougier, Droettboom and Bourne (2014), *Ten Simple Rules for Better Figures*: no chart junk, top and right spines off, light grid behind the data, no in-figure titles (the caption carries the message), colorblind-safe palette, few legend entries, `layout='constrained'`.
 - Follow the dataviz skill for color and marks. Open every PNG with vision before using it.
 - UML and other diagrams are drawn in code (e.g. `paper/diagrams.py` with matplotlib), never hand-drawn or Mermaid.

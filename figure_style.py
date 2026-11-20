@@ -9,7 +9,6 @@ SURFACE = "#ffffff"
 INK = "#0b0b0b"
 INK_SECONDARY = "#52514e"
 GRID = "#e6e5e0"
-NEUTRAL = "#a3a29c"
 
 # Fixed order of the categorical palette, checked with the dataviz validator (light mode)
 MODEL_ORDER = ["LDA", "NMF", "BERTopic k-means", "FASTopic", "BERTopic HDBSCAN", "Top2Vec", "TopicGPT"]
@@ -36,9 +35,12 @@ plt.rcParams.update({
     "figure.facecolor": SURFACE,
     "axes.facecolor": SURFACE,
     "savefig.facecolor": SURFACE,
-    "font.family": "serif",
-    "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
-    "mathtext.fontset": "stix",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial",
+    "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold",
     "font.size": 10,
     "axes.labelsize": 10,
     "axes.titlesize": 10,

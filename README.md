@@ -16,17 +16,21 @@ A running notebook kernel keeps a lock on the DuckDB file, so open it with `duck
 
 ## Stages
 
-One notebook per stage; each reads what the previous one wrote. Methodology of each stage in `docs/`.
+One notebook per stage; each reads what the previous one wrote. Methodology of each stage in `docs/`, shared helpers in `preprocess.py`, `topic_words.py`, `model_runs.py`, `figure_style.py` and `utils.py`.
 
 | Notebook | What it does |
 |---|---|
-| 01_explore_database | First look at the database |
-| 02_corpus | Builds the modeling corpus of the 244 works and describes it |
-| 03_topic_models | LDA, NMF, BERTopic, Top2Vec and FASTopic over a grid of topic numbers and seeds |
+| 01_explore_database | First look at the database (exploration, not a stage) |
+| 02_corpus | English and Portuguese abstracts of the 244 works, tokenized |
+| 02b_fulltext | Introduction and conclusion from the PDFs, a third input |
+| 03_topic_models | LDA, NMF, BERTopic, Top2Vec and FASTopic over a grid of settings and 5 seeds, on the three inputs |
 | 04_topicgpt | TopicGPT with a local language model served by Ollama |
-| 05_evaluation | Same metrics for every model, then the choice of model |
-| 06_openalex | OpenAlex topics for each work (API and local classifier), local versus global |
-| 07_final_topics | The chosen model frozen: topics over time, supervisors, topic cards |
+| 05a_reference_corpora | External reference corpora for coherence |
+| 05b_evaluation | Same measures for every model, choice of settings, frozen model |
+| 06a_openalex_tags | OpenAlex topic of each work (API and local classifier) |
+| 06b_local_global | Local topics against OpenAlex: crosswalk, meaning, agreement |
+| 06c_trends | Local topics against the world and Brazil over time |
+| 07_final_topics | Labels, topics over time, supervisors, topic cards |
 
 ## Requirements
 
@@ -38,4 +42,4 @@ pip install -r requirements.txt
 
 Torch with CUDA runs the embeddings and the OpenAlex topic classifier, a fine-tuned Qwen3-8B (github.com/ourresearch/openalex-topic-classification). It needs about 25 GB in bf16, so on 16 GB it is loaded in 8 bits. `transformers` stays below version 5 because the classifier code requires it.
 
-OpenAlex keys go in `.env` as `OPENALEX_API_A` and `OPENALEX_API_B` (backup). Ollama serves the local language model at `localhost:11434`.
+The OpenAlex API key goes in `.env` as `OPENALEX_API_KEY`; it is needed only when an answer is not already saved in `data/`. Ollama serves the local language model at `localhost:11434`.
