@@ -29,6 +29,13 @@ The local model was run on two inputs: exactly the text sent to the API ('api_te
 
 OpenAlex has no nanoscience field: the program appears spread over materials, pharmaceutical, medical, engineering and biological fields, which is the known difficulty of delineating nanoscience in subject classifications.
 
+## Results of the API route and the comparisons (2026-11-19)
+
+- **API:** all 244 works tagged (189 with key A over two daily budgets, 55 with key B, set in `API_KEY_NAME`), inside the free daily allowance. The local run agrees with the API on the primary topic of 235 of 244 works (96.3%); notebook 06b uses the API tags.
+- **Spread:** 92 OpenAlex topics, 45 subfields, 17 fields; Materials Science 52 works, Pharmacology 45, Medicine 33, Engineering 31.
+- **Crosswalk (06b):** each NMF topic against the OpenAlex topics of its works. Some map cleanly (topical formulations: 94% in "Advancements in Transdermal Drug Delivery"; adsorption: 79% in "Adsorption and biosorption for pollutant removal"), others spread (essential oils: 19 OpenAlex topics). In 9 of 15 topics the dominant OpenAlex topic is among the 10 nearest by meaning (BGE-M3). Agreement of the partitions with OpenAlex topics (AMI): NMF 0.34, BERTopic k-means 0.36, TopicGPT 0.31, BERTopic HDBSCAN 0.31, LDA 0.22, Top2Vec 0.10 (English abstracts; `data/openalex_agreement.csv`).
+- **Trends (06c):** 56 group-by calls over 27 footprint topics. The change of a local topic's share from 2008-2014 to 2021-2026 does not follow the change of its footprint in the world (Spearman 0.19, p = 0.49; same direction in 9 of 15), while Brazil follows the world (0.91). Largest local moves: nanoemulsions and essential oils 1 to 10 works, carbon nanotube synthesis 18 to 1, animal behavior and memory 11 to 0, with their world footprints growing or flat. Figure `images/fig04_trends`. Local counts are small (often under 10 per period), so only directions are read.
+
 ## Environment
 
 - Date: 2026-11-18
