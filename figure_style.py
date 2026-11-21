@@ -11,13 +11,14 @@ INK_SECONDARY = "#52514e"
 GRID = "#e6e5e0"
 
 # Fixed order of the categorical palette, checked with the dataviz validator (light mode)
-MODEL_ORDER = ["LDA", "NMF", "BERTopic k-means", "FASTopic", "BERTopic HDBSCAN", "Top2Vec", "TopicGPT"]
+MODEL_ORDER = ["LDA", "NMF", "BERTopic k-means", "FASTopic", "BERTopic HDBSCAN", "BERTopic HDBSCAN+outliers", "Top2Vec", "TopicGPT"]
 MODEL_COLORS = {
     "LDA": "#2a78d6",
     "NMF": "#eb6834",
     "BERTopic k-means": "#1baf7a",
     "FASTopic": "#eda100",
     "BERTopic HDBSCAN": "#e87ba4",
+    "BERTopic HDBSCAN+outliers": "#a8336a",
     "Top2Vec": "#008300",
     "TopicGPT": "#6250d6",
 }
@@ -27,6 +28,7 @@ MODEL_MARKERS = {
     "BERTopic k-means": "^",
     "FASTopic": "D",
     "BERTopic HDBSCAN": "v",
+    "BERTopic HDBSCAN+outliers": "<",
     "Top2Vec": "P",
     "TopicGPT": "*",
 }

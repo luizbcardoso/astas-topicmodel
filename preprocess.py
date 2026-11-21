@@ -55,7 +55,14 @@ def lemmas_of(doc, language):
     return lemmas
 
 
-def spelling_map(lemma_lists):
+# A word with one of these endings is usually not a plural in 's' ('albicans', 'aureus', 'species', 'mass')
+NOT_PLURAL_ENDINGS = {
+    "en": ("us", "is", "ss", "ans", "ens", "cies"),
+    "pt": ("us", "ss", "ans", "ens"),
+}
+
+
+def spelling_map(lemma_lists, language):
     lemma_counts = Counter()
     for lemmas in lemma_lists:
         lemma_counts.update(lemmas)
@@ -63,11 +70,14 @@ def spelling_map(lemma_lists):
     spelling = {}
     for word in lemma_counts:
         shorter = word[:-1]
-        if word.endswith("s") and shorter in lemma_counts:
-            if lemma_counts[word] > lemma_counts[shorter]:
-                spelling[shorter] = word
-            else:
-                spelling[word] = shorter
+        if not word.endswith("s") or shorter not in lemma_counts:
+            continue
+        if word.endswith(NOT_PLURAL_ENDINGS[language]):
+            continue
+        if lemma_counts[word] > lemma_counts[shorter]:
+            spelling[shorter] = word
+        else:
+            spelling[word] = shorter
     changed = sum(lemma_counts[word] for word in spelling)
     return spelling, changed
 
@@ -98,7 +108,7 @@ def tokenize(texts, language, nlp=None, spelling=None, phrases=None):
     lemma_lists = lemmatize(texts, language, nlp)
     changed = None
     if spelling is None:
-        spelling, changed = spelling_map(lemma_lists)
+        spelling, changed = spelling_map(lemma_lists, language)
     lemma_lists = apply_spelling(lemma_lists, spelling)
     if phrases is None:
         phrases = Phrases(lemma_lists, min_count=5, threshold=10)

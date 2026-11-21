@@ -23,10 +23,11 @@ One notebook per stage; each reads what the previous one wrote. Methodology of e
 | 01_explore_database | First look at the database (exploration, not a stage) |
 | 02_corpus | English and Portuguese abstracts of the 244 works, tokenized |
 | 02b_fulltext | Introduction and conclusion from the PDFs, a third input |
-| 03_topic_models | LDA, NMF, BERTopic, Top2Vec and FASTopic over a grid of settings and 5 seeds, on the three inputs |
+| 03_topic_models | LDA, NMF, BERTopic (k-means, HDBSCAN, HDBSCAN with outlier reduction), Top2Vec and FASTopic over a grid of settings and 5 seeds, on the three inputs |
 | 04_topicgpt | TopicGPT with a local language model served by Ollama |
 | 05a_reference_corpora | External reference corpora for coherence |
-| 05b_evaluation | Same measures for every model, choice of settings, frozen model |
+| 05b_evaluation | Same measures for every model, choice of settings, frozen model (rules v1 and v2) |
+| 05c_improvements | Independent checks: tuned BERTopic variant, full-text bodies, bootstrap, inputs on the same works |
 | 06a_openalex_tags | OpenAlex topic of each work (API and local classifier) |
 | 06b_local_global | Local topics against OpenAlex: crosswalk, meaning, agreement |
 | 06c_trends | Local topics against the world and Brazil over time |

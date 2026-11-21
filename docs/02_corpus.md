@@ -30,7 +30,17 @@ Before removal, 'study' was in 179 of the 244 abstracts, 'result' in 162, 'work'
 
 ## One spelling per word
 
-spaCy leaves some domain plurals untouched when it tags them as proper nouns ('nanoparticles', 'carbon nanotubes') and cuts the final 's' of some Latin names ('phosphoru'). When a word and the same word without its final 's' both occur, both take the more frequent spelling: 57 words, 115 occurrences (0.4% of the tokens), e.g. cells to cell, liposomes to liposome, cnts to cnt, phosphoru to phosphorus. The rule favors frequency, not correctness: a few species names keep the short form ('albican', 'faecali') and one pair is a false match ('mas' became 'mass'), both too small to change a topic. A domain lemmatizer (scispaCy) was not added for 115 occurrences.
+spaCy leaves some domain plurals untouched when it tags them as proper nouns ('nanoparticles', 'carbon nanotubes') and cuts the final 's' of some Latin names ('phosphoru'). When a word and the same word without its final 's' both occur, both take the more frequent spelling: 57 words, 115 occurrences (0.4% of the tokens) in the first runs, e.g. cells to cell, liposomes to liposome, cnts to cnt, phosphoru to phosphorus. The rule favors frequency, not correctness: a few species names keep the short form ('albican', 'faecali') and one pair is a false match ('mas' became 'mass'), both too small to change a topic. A domain lemmatizer (scispaCy) was not added for 115 occurrences.
+
+**Guard added on 2026-11-20** (after a code review). The rule mutilated Latin and other names ('species' to 'specie', 'albicans' to 'albican', 'elegans' to 'elegan', 'aureus' to 'aureu', 'mas' to 'mass'). A pair is now left alone when the longer form has an ending that is rarely a plural in 's' ('preprocess.py', 'NOT_PLURAL_ENDINGS'): in English 'us', 'is', 'ss', 'ans', 'ens' and 'cies'; in Portuguese 'us', 'ss', 'ans' and 'ens' ('is' and 'cies' are left out there because 'polifenóis' and 'espécies' are real plurals). Counted by the rerun of 2026-11-20 (the old map is reproduced exactly by the rule without the guard):
+
+| Corpus | Old rule | New rule | Pairs no longer unified |
+|---|---|---|---|
+| English abstracts | 57 words, 115 occurrences | 50 words, 90 occurrences | 7: albicans/albican, elegans/elegan, faecalis/faecali, mas/mass, phosphoru/phosphorus, species/specie, tran/trans |
+| Portuguese abstracts | 81 words, 172 occurrences | 80 words, 171 occurrences | 1: aureus/aureu |
+| Introduction and conclusion | | 301 words, 912 occurrences | |
+
+No pair was added. Acronym plurals stay unified (cnts to cnt, mnps to mnp, ntcs to ntc), and so do 'dyes', 'maps' and the Portuguese 'espécies'. The one correct unification lost is 'phosphoru' to 'phosphorus' (a lemmatizer error, 'phosphoru' now stays as it is). A list of exceptions was rejected as harder to defend than a rule on endings.
 
 ## Two-word terms
 
@@ -51,11 +61,11 @@ Word counts follow the pipeline paper, so both papers report the same numbers (T
 | Median words per abstract | 342 (113 to 821) | 366 |
 | Distinct words | 6,997 | 8,591 |
 | Lemmas kept | 34,402 | 32,906 |
-| Spellings unified (occurrences) | 57 (115) | 81 (172) |
+| Spellings unified (occurrences) | 50 (90) | 80 (171) |
 | Two-word terms | 278 | 254 |
-| Tokens after preprocessing | 31,381 | 29,997 |
-| Distinct tokens | 4,812 | |
-| Distinct tokens in at least 2 works | 2,449 | 2,494 |
+| Tokens after preprocessing | 31,388 | 29,997 |
+| Distinct tokens | 4,819 | 4,974 |
+| Distinct tokens in at least 2 works | 2,453 | 2,494 |
 
 The median English abstract grew from 297.5 words (2008 to 2014) to 339 (2015 to 2020) and 388 (2021 to 2026).
 
@@ -63,6 +73,6 @@ The Portuguese model is weaker on domain words: 'zeta' becomes 'zeto' ('potencia
 
 ## Environment
 
-- Date: 2026-11-18
+- Date: 2026-11-18; rerun with the spelling guard on 2026-11-20 (overview table updated)
 - Machine: Intel i7-13700, RTX A4000 16 GB, WSL2, 7.8 GB RAM
 - Python 3.12.16; duckdb 2.0.0; pandas 3.1.1; spacy 3.8.18 with en_core_web_sm 3.8.0 and pt_core_news_sm 3.8.0; gensim 4.4.0
