@@ -82,9 +82,9 @@ def graphical_abstract():
     y = 7.3 - height / 2
     steps = [
         (2.9, 'Corpus', '244 theses and\ndissertations,\n2008 to 2026\n\nEnglish abstracts;\nPortuguese\nabstracts and\nfull-text sections\nas checks'),
-        (3.3, 'Six model families', 'LDA, NMF,\nBERTopic (k-means,\nHDBSCAN), Top2Vec,\nFASTopic, TopicGPT\n\ngrid of settings,\n5 runs each'),
+        (3.1, 'Six model families', 'LDA, NMF,\nBERTopic (k-means,\nHDBSCAN), Top2Vec,\nFASTopic, TopicGPT\n\ngrid of settings,\n5 runs each'),
         (3.1, 'Same measures', 'coherence (also on\n18,400 OpenAlex\nabstracts),\ndiversity, coverage,\nstability, agreement\nwith supervisors\n\ntwo language\nmodels as raters'),
-        (1.9, 'Freeze one', 'NMF,\n10 topics'),
+        (2.4, 'Freeze, check', 'NMF,\n10 topics\n\nlabels, checks\nand facets by\nlocal language\nmodels'),
         (3.15, 'In OpenAlex', 'OpenAlex classifier\nrun locally on a\ngraphics card\n(same topic as the\nonline service for\n96% of works)\n\nworld and Brazil\ntrends, 2008 to 2025'),
     ]
     total = sum(step[0] for step in steps) + gap * (len(steps) - 1)
@@ -101,8 +101,8 @@ def graphical_abstract():
     text(ax, 0.45, 2.25, 'Main results', ha='left', fontsize=9.5, fontweight='bold')
     results = [('NMF', 'stable, all works\ncovered, readable'),
                ('Newer models', 'not better on\n244 texts'),
-               ('No gain', 'from Portuguese or\nfrom full text'),
-               ('92 topics', 'in 17 OpenAlex\nfields hold the\n10 subjects'),
+               ('Text', 'language and PDF\nmove borders,\nnot subjects'),
+               ('OpenAlex', '244 works in\n92 topics and\n17 fields'),
                ('Supervisors', 'their turnover\nexplains most\nthematic change')]
     column = 15.7 / 5
     for index, (headline, label) in enumerate(results):

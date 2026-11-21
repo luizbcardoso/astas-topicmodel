@@ -31,7 +31,7 @@ Seven models from five families (LDA, NMF, BERTopic with k-means, with HDBSCAN a
 - NMF is first in all 15 variants of the ranking (each criterion left out, two tie rules).
 - **BERTopic** is close (second with outlier reduction) and best on two independent checks: it groups the full-text bodies best at equal K, and it is the most robust to resampling the works (bootstrap ARI 0.45 against 0.39 for NMF).
 - **TopicGPT** (local) ranks last: 73 to 133 broad, discipline-level labels that change with the reading order.
-- **The choice of 10 topics is close to noise**: 10 and 15 differ by 0.0004 in coherence. K=15 separates two small lines (nanotechnology and society; bioinformatics) that K=10 merges.
+- **The choice of 10 topics is close to noise**: 10 and 15 differ by 0.0004 in coherence. K=15 gives a topic of its own to a small line (nanotechnology and society) that K=10 merges into carbon nanotubes.
 
 ## 4. Language and full text (docs 05, 05c, 10)
 
@@ -103,7 +103,7 @@ For this purpose, **as the backbone yes, alone no.**
 
 1. **Artigo 2 (this paper, now):** topic models + OpenAlex + LLM validation prototype + facets, as in the paper draft.
 2. **Human validation (dissertation chapter):** the program's members repeat the two steps of notebook 08 on the cards in `validation/` (fit of each work, fit of each label; reassignment of a sample by label), and check a sample of facets. The measures (fit share, recall, kappa) compare people with the models.
-3. **Choose K with people:** show the K=10 and K=15 maps to the members; the society and bioinformatics lines decide whether the finer map is worth it.
+3. **Choose K with people:** show the K=10 and K=15 maps to the members; the nanotechnology-and-society line decides whether the finer map is worth it.
 4. **Revise the facet lists with the members**, then rerun notebook 09 (80 minutes) and the synthesis (seconds).
 5. **Apply to the other programs** in the ASTAS database (1,085 works in 5 collections): the pipeline runs unchanged per collection.
 6. **Optional:** a vector map on abstract + full text, now that the fusion test shows it helps.
