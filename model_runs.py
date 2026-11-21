@@ -50,5 +50,5 @@ def topic_names(final, final_run):
         with open(LABELS_PATH, encoding="utf-8") as file:
             saved = json.load(file).get(labels_key(final), {})
         for topic, labels in saved.items():
-            names[int(topic)] = labels["en"]
+            names[int(topic)] = labels.get("short_en", labels["en"])
     return names

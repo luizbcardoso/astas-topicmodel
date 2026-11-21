@@ -16,7 +16,7 @@ A running notebook kernel keeps a lock on the DuckDB file, so open it with `duck
 
 ## Stages
 
-One notebook per stage; each reads what the previous one wrote. Methodology of each stage in `docs/`, shared helpers in `preprocess.py`, `topic_words.py`, `model_runs.py`, `figure_style.py` and `utils.py`.
+One notebook per stage; each reads what the previous one wrote. Methodology of each stage in `docs/`, shared helpers in `preprocess.py`, `topic_words.py`, `model_runs.py`, `figure_style.py`, `llm.py` (cached calls to the local models) and `utils.py`.
 
 | Notebook | What it does |
 |---|---|
@@ -32,6 +32,9 @@ One notebook per stage; each reads what the previous one wrote. Methodology of e
 | 06b_local_global | Local topics against OpenAlex: crosswalk, meaning, agreement |
 | 06c_trends | Local topics against the world and Brazil over time |
 | 07_final_topics | Labels, topics over time, supervisors, topic cards |
+| 08_llm_validation | Prototype validation: expert reading of all titles and reassignment of the works by label with two local models |
+| 09_facets | Nanosystem, application and methods of each work, extracted by a local model with a quote as evidence |
+| 10_synthesis | Every grouping (topic models, OpenAlex, LLM labels and facets, metadata) on one agreement scale; abstract and full text combined |
 
 ## Requirements
 
