@@ -1,88 +1,115 @@
-# Topic models for the PPGNano theses: what we did and what we found
+# Topic models, OpenAlex and language models on the PPGNano theses: full report
 
-*Status on 2026-11-20, after the code review and the full rerun. Replaces the report of 2026-11-19 (NMF K=15 by override). Details per stage in `docs/`.*
+*Status on 2026-11-21. Replaces the report of 2026-11-20. Every number comes from the notebooks; details and decisions per stage in `docs/` (00 to 10).*
 
-## 1. The idea in one paragraph
+## 1. The question and the answer in one paragraph
 
-Artigo 1 left us with 244 clean works but showed that keywords cannot say what the program studies. So we let the computer group the works by the words of their texts (topic modeling). We tried one model of each family, measured all of them the same way, kept the best by a fixed rule, and then asked: where do these local topics sit in the world's research (OpenAlex), and do they move with the world over time?
+Can a computer describe what a small graduate program studies, place it in the world's research and follow it over time, using only free tools and the program's own records? Yes, with care. Topic models on the 244 English abstracts give a reproducible map of 10 research lines (NMF, chosen by a fixed rule). A free local copy of the OpenAlex classifier places every work in the world's taxonomy (same topic as the paid API for 96% of the works). Local language models label the lines, check them, and add a second view by nanosystem, application and method. All views agree only moderately with each other (adjusted mutual information 0.3 to 0.7), and that disagreement is itself the main finding: the program's own lines are research groups that combine a kind of nanostructure, a use and a method, while OpenAlex sorts by discipline. Over time, the program's subjects follow the arrival and departure of supervisors more than the world's trends.
 
 ![Pipeline](../images/diagram1_graphical_abstract.png)
 
-## 2. What changed on 2026-11-20 and why
+## 2. Data used
 
-A critical review of the code found five bugs and one weak rule. All were fixed and every notebook was run again.
-
-| Problem | Effect before | Fix |
+| Data | Works | Used for |
 |---|---|---|
-| Top2Vec never used the saved BGE-M3 vectors (it embedded bags of lemmas) | Top2Vec "collapsed" to 1 or 2 topics | read the saved vectors; it now finds about as many topics as BERTopic |
-| TopicGPT refinement parser corrupted labels | seed 2 left 140 works without a topic | parser reads both answer forms; every work now has a topic |
-| PDF sections: chapter numbers like '1 - ', LaTeX accents, attached articles | full-text input had 196 works | 238 works (and one complete PDF that was skipped by the Markdown cache) |
-| Spelling rule cut Latin names ('species' to 'specie', 'albicans' to 'albican') | 7 English and 1 Portuguese wrong unifications | rule skips endings that are rarely plurals |
-| BERTopic HDBSCAN leaves works out | coverage 0.84 to 0.90 | BERTopic's own outlier reduction added as a separate model |
-| Ranking rule v1: rounded ties, three coherence measures counted as three votes, measures over assigned works only, no coverage floor | the rule chose 3 broad full-text topics; we overrode it | rule v2 (docs/05) chooses without any manual step |
+| English abstract | 244 | main input of all models; OpenAlex classifier; labels; facets |
+| Portuguese abstract | 243 | second input (language check) |
+| PDF introduction + conclusion (pymupdf4llm, heading rules) | 238 | third input; same-works comparison |
+| PDF body, introduction to end of conclusion | 239 | independent check; combined vectors |
+| Portuguese title, English keywords | 244, 236 | labels, facets, OpenAlex classifier |
+| Supervisors, co-supervisors, committees, year | 244 | trends, supervisor test, people network |
 
-## 3. Which model?
+No retrieval-augmented generation (RAG) is used: each prompt holds the text it needs (one abstract, or the titles of one topic).
+
+## 3. The topic models (docs 03 to 05c)
+
+Seven models from five families (LDA, NMF, BERTopic with k-means, with HDBSCAN and with outlier reduction, Top2Vec, FASTopic) on a grid of settings with 5 seeds, plus TopicGPT with a local 14-billion-parameter model, on three inputs: 753 runs.
 
 ![Models](../images/fig01_measures_by_topics.png)
 
-| Model | Verdict (rule v2, English abstracts) | Why |
-|---|---|---|
-| **NMF** | **Chosen, 10 topics** (mean rank 2.57) | best coherence, all works covered, same result every run (0.996); first in all 15 sensitivity variants |
-| BERTopic HDBSCAN+outliers | Second (3.36) | covers all works, good separation; tuning UMAP did not help |
-| BERTopic k-means | Third (4.10) | groups the full texts best at equal K and is the most robust to resampling, but less coherent words |
-| BERTopic HDBSCAN | Fourth | coherent, but leaves 16% of the works out |
-| Top2Vec | Middle | now works; its word lists are the least coherent |
-| FASTopic, LDA | Weak | unstable and less coherent on 244 texts |
-| TopicGPT (Qwen3-14B, local) | Last | 73 to 133 discipline-level labels ("Medicine", "Materials Science"), changes with the reading order |
+- **Rule v2** (fixed after a code review, no manual step): NMF wins on every input, and the English abstracts win across inputs (mean rank 1.50, full text 2.00, Portuguese 2.50). **Frozen model: NMF, 10 topics, English abstracts** (stability between seeds 0.996).
+- NMF is first in all 15 variants of the ranking (each criterion left out, two tie rules).
+- **BERTopic** is close (second with outlier reduction) and best on two independent checks: it groups the full-text bodies best at equal K, and it is the most robust to resampling the works (bootstrap ARI 0.45 against 0.39 for NMF).
+- **TopicGPT** (local) ranks last: 73 to 133 broad, discipline-level labels that change with the reading order.
+- **The choice of 10 topics is close to noise**: 10 and 15 differ by 0.0004 in coherence. K=15 separates two small lines (nanotechnology and society; bioinformatics) that K=10 merges.
 
-**Did BERTopic perform as hoped?** Partly. It is the strongest family on two independent checks (full-text bodies and bootstrap resampling), but it never beat NMF on the agreed measures, and its best variant needed the outlier fix. On 244 short abstracts a classic model is as good or better.
+## 4. Language and full text (docs 05, 05c, 10)
 
-**A lesson about the measures.** Rule v1 still picks a 5-topic full-text map. Silhouette, diversity and the LLM rating reward few broad groups, and the two LLM raters agree poorly (alpha 0.24 to 0.32). Rule v2 needs at least 5 effective topics and 90% coverage and counts coherence once.
+- Portuguese and English abstracts give similar maps (AMI 0.57 between their NMF models).
+- On the 238 works with both, the introduction and conclusion give slightly better topics (mean rank 1.58 against 1.75), but 6 works lack them and the chosen settings move when one work is added.
+- **Abstract and full text combined** in one multilingual vector space (BGE-M3): k-means on the combined vectors beats the same k-means on abstracts alone on every independent measure (separation 0.070 vs 0.044, stability 0.53 vs 0.39, closer to supervisors and to OpenAlex). Mixing works in vector space; mixing languages in a bag of words does not.
 
-**How fragile is the choice of K?** NMF K=10 beats K=15 by 0.0004 in coherence, inside the noise. Both are good maps; K=10 is the more stable one. The 10 topics are mostly unions of the old 15.
+## 5. Validation of topics and labels (docs 07, 08)
 
-## 4. Does the input matter? (language and PDFs)
+A prototype of the human validation planned for the dissertation, done with language models:
 
-![Inputs](../images/fig02_inputs.png)
+- **Expert reading of all 244 titles** (Claude as nanoscience reviewer): 203 works (83%) fit the theme of their topic. Topic 6 (carbon nanotubes) is the most mixed: it hosts 6 works on nanotechnology and society.
+- **Labels v1** (from 3 titles): 2 of 10 fit their topic, 3 miss it. **Labels v2** (from up to 15 titles): 6 fit, 4 partly, none miss.
+- **Reassignment test**: given only the 10 labels, two local models put 68 to 70% of the works back in their NMF topic (kappa 0.65 to 0.66; v1 labels 64 to 68%). The topics the reader found mixed are the ones the models reassign worst (Spearman 0.60).
 
-- **PDF route** (docs/02b): pymupdf4llm turns each PDF into Markdown; heading rules find the introduction (244 works) and the conclusion (239). No retrieval (RAG) is used: the models read the texts directly, and the LLMs (TopicGPT, labels, raters) get the text in their prompt.
-- **English vs Portuguese:** NMF wins in both; the Portuguese map agrees with the English one at ARI 0.52.
-- **Introduction + conclusion:** on the 238 works that have them, they give slightly better topics (mean rank 1.58 against 1.75), but 6 works have none and the chosen settings move when one work is added (NMF K=30 became K=15). Over all 244 works the English abstracts win (1.50 against 2.00).
-- **Full text as an independent judge** (docs/05c): every abstract-based map groups the full bodies far above chance; at equal K, BERTopic k-means is best and NMF second.
+| Topic (label v2) | Works | Fit (reader) | Recall by label |
+|---|---|---|---|
+| Nanocarriers for drug delivery in animal models | 43 | 36 | 0.71 |
+| Topical formulations with nanocapsules for drug delivery | 33 | 30 | 0.61 |
+| Studies on carbon nanotubes synthesis and properties | 31 | 20 | 0.42 |
+| Nanomaterials for pollutant removal in water treatment | 25 | 21 | 0.92 |
+| Interaction of graphene with molecules and functionalization studies | 24 | 20 | 0.71 |
+| Development and evaluation of nanostructured systems with essential oils | 23 | 20 | 0.76 |
+| Nanocomposite materials for medical and radiation applications | 22 | 17 | 0.55 |
+| Nanostructured formulations for inflammation and disease treatment | 17 | 16 | 0.76 |
+| Analysis of gene expression and biological pathways in cancer | 13 | 11 | 0.85 |
+| Development and characterization of liposomal formulations | 13 | 12 | 0.88 |
 
-## 5. The program's research lines and OpenAlex
+## 6. Facets: nanosystem, application, method (doc 09)
 
-![Topics over time](../images/fig03_topics_by_period.png)
+Each work's record (title, keywords, abstract) is read by a local model that picks its main nanosystem (10 classes), main application (12) and methods (8), quoting the text as evidence. A second model agrees on the nanosystem with kappa 0.85 and on the application with 0.73; a hand check of 30 works found the nanosystem plausible in 30 and the application right in 25 (1 wrong, 4 undecidable from the title). The first full run failed (the classes were only in the output schema, not in the prompt) and was redone.
 
-- **10 lines**, largest: nanocapsules and neuroprotection in animal models (43 works), nanocapsule drug delivery for skin (33), carbon nanotubes (31), nanomaterials for water treatment (25), graphene-molecule interactions (24).
-- **Two LLM labels are too narrow** (açaí and other Amazonian extracts labeled "neuropsychiatric disease treatment"; liposomes in general labeled "antimony and arsenic trioxide"). Human validation is the future work of the dissertation.
-- **The free local OpenAlex classifier matches the paid API in 235 of 244 works (96%).** One API key, waiting for the daily reset when needed.
-- **92 OpenAlex topics in 17 fields** hold the program; there is no nanoscience field.
-- **Local vs OpenAlex agreement is low** (AMI 0.32 for NMF; best model 0.37). Only skin formulations (58%) and adsorption (48%) map mostly to one OpenAlex topic.
+![Facets over time](../images/fig07_facets_by_period.png)
 
-![Fields](../images/fig05_openalex_fields.png)
+The program moved from carbon nanotubes (19 works in 2008 to 2014, then 3 and 1) and polymeric nanocapsules toward lipid nanocarriers, nanoemulsions (0, 12, 13) and composite biomaterials (2, 9, 18), and from studying properties (18, 4, 0) toward uses such as water treatment (4, 6, 12).
 
-## 6. Over time: does the program follow the world?
+## 7. OpenAlex and the world (doc 06)
+
+- The local OpenAlex classifier (8-bit, 8.3 GB of graphics memory, 81 s) matches the paid API on 235 of 244 works. One API key, waiting for the daily reset when needed; about US$2.5.
+- The 244 works spread over 92 OpenAlex topics in 17 fields; there is no nanoscience field.
+- **Program vs world:** Spearman 0.49 (p = 0.15) between the change of each line and of its world footprint; Brazil vs world 0.83. No evidence that the program follows the world.
+- **Supervisors:** the expected change from each supervisor's own topic mix reproduces the observed change (0.94). Only 7 supervisors were active in both the first and last period, so this says the change comes from supervisor turnover; it is a decomposition, not a prediction.
 
 ![Trends](../images/fig04_trends.png)
 
-- **Not clearly.** Program vs world: Spearman 0.49 (p = 0.15, 10 topics). Brazil vs world: 0.83 (p = 0.003).
-- **Big local moves:** açaí and Amazonian extracts 0 to 14 works; carbon nanotubes 20 to 5; skin formulations 16 to 6 while the world grows.
-- **Supervisors explain most of it.** If each supervisor kept their own topic mix, the expected changes match the observed ones (Spearman 0.94). Only 7 of the supervisors were active in both the first and the last period, so this says the change comes from the turnover of supervisors, not from supervisors changing subject; it is a decomposition, not a prediction.
+## 8. Everything on one scale (doc 10)
 
-## 7. Did we achieve something?
+![All groupings](../images/fig06_groupings_ami.png)
 
-1. A reproducible map of the program: 10 stable research lines from abstracts alone, chosen by a fixed rule with no manual override.
-2. Classic NMF is the best choice on a small corpus under the agreed measures; BERTopic is close and strongest on the independent checks.
-3. Language matters little; full text helps slightly where it exists but cannot cover every work.
-4. A free local OpenAlex classifier places any program not indexed by OpenAlex on the world map.
-5. The program's thematic shifts follow its supervisors more than the world.
+- Topic models agree with each other at 0.5 to 0.7, whatever model, language or text.
+- The LLM label reassignment agrees with NMF as much as another topic model does (0.52).
+- OpenAlex agrees with every local grouping at only about 0.3, the same level as the supervisors.
+- The LLM nanosystem facet follows the topics (0.44) more than the application facet (0.32).
+- Committees cut across subjects (people network 0.09), and the repository's research-line field carries almost no subject information (0.04).
 
-**Honest limits:** 244 works and small counts per period; topic quality judged by measures and LLM raters, not people; two labels off; the choice of K inside the noise of coherence; the full-text check uses the same encoder as the embedding models.
+## 9. Is topic modeling the best approach?
 
-## 8. Next
+For this purpose, **as the backbone yes, alone no.**
 
-1. Commit code, docs and figures (done after this report).
-2. Rewrite the paper on these results: the SOTA section (paper/sota_notes.md), rule v2 without override, the full-text and bootstrap checks, BERTopic's place, the supervisor finding, then an examiner round.
+| Approach | Gives | Weakness | Role |
+|---|---|---|---|
+| Topic modeling (NMF) | the program's own lines, without a prior scheme; reproducible and measured | one partition mixes nanosystem, use and method; labels need people | backbone |
+| OpenAlex classifier | the world's taxonomy; trends | no nanoscience field; 92 topics for 244 works | placement in the world |
+| LLM labels | readable names | narrow or wrong without enough titles | naming, checked by reassignment |
+| LLM facets | separate axes, with evidence | class lists are ours; not validated by people | second view, trends by material and use |
+| Metadata | supervisors, people | committees cross subjects; research-line field empty of subject | explanation of change |
 
-Numbers: `data/chosen_settings_v2.csv`, `data/final_model.json`, `data/fulltext_check.csv`, `data/bootstrap_stability.csv`, `data/inputs_same_works.csv`, `data/openalex_agreement.csv`, `data/trends_by_topic.csv`, `data/trends_supervisors.csv`.
+## 10. Path for the dissertation
+
+1. **Artigo 2 (this paper, now):** topic models + OpenAlex + LLM validation prototype + facets, as in the paper draft.
+2. **Human validation (dissertation chapter):** the program's members repeat the two steps of notebook 08 on the cards in `validation/` (fit of each work, fit of each label; reassignment of a sample by label), and check a sample of facets. The measures (fit share, recall, kappa) compare people with the models.
+3. **Choose K with people:** show the K=10 and K=15 maps to the members; the society and bioinformatics lines decide whether the finer map is worth it.
+4. **Revise the facet lists with the members**, then rerun notebook 09 (80 minutes) and the synthesis (seconds).
+5. **Apply to the other programs** in the ASTAS database (1,085 works in 5 collections): the pipeline runs unchanged per collection.
+6. **Optional:** a vector map on abstract + full text, now that the fusion test shows it helps.
+
+## 11. Honest limits
+
+244 works and small counts per period; topic quality judged by measures, models and one model acting as reviewer, not by people; the choice of K inside the noise of coherence; facet classes defined by this project; the full-text check and the combined vectors use the same encoder as the vector models.
+
+Numbers: `data/chosen_settings_v2.csv`, `data/final_model.json`, `data/expert_review_prototype.csv`, `data/label_reassignment_summary.csv`, `data/facets.jsonl`, `data/facets_agreement.csv`, `data/synthesis_ami.csv`, `data/synthesis_fusion.csv`, `data/facet_trends.csv`, `data/trends_by_topic.csv`, `data/trends_supervisors.csv`.
