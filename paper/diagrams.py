@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT))
@@ -84,7 +84,7 @@ def graphical_abstract():
         (2.9, 'Corpus', '244 theses and\ndissertations,\n2008 to 2026\n\nEnglish abstracts;\nPortuguese\nabstracts and\nfull-text sections\nas checks'),
         (3.3, 'Six model families', 'LDA, NMF,\nBERTopic (k-means,\nHDBSCAN), Top2Vec,\nFASTopic, TopicGPT\n\ngrid of settings,\n5 runs each'),
         (3.1, 'Same measures', 'coherence (also on\n18,400 OpenAlex\nabstracts),\ndiversity, coverage,\nstability, agreement\nwith supervisors\n\ntwo language\nmodels as raters'),
-        (1.9, 'Freeze one', 'NMF,\n15 topics'),
+        (1.9, 'Freeze one', 'NMF,\n10 topics'),
         (3.15, 'In OpenAlex', 'OpenAlex classifier\nrun locally on a\ngraphics card\n(same topic as the\nonline service for\n96% of works)\n\nworld and Brazil\ntrends, 2008 to 2025'),
     ]
     total = sum(step[0] for step in steps) + gap * (len(steps) - 1)
@@ -102,8 +102,8 @@ def graphical_abstract():
     results = [('NMF', 'stable, all works\ncovered, readable'),
                ('Newer models', 'not better on\n244 texts'),
                ('No gain', 'from Portuguese or\nfrom full text'),
-               ('92 topics', 'in 17 OpenAlex\nfields hold the\n15 subjects'),
-               ('Own path', 'program does not\nfollow the world;\nBrazil does')]
+               ('92 topics', 'in 17 OpenAlex\nfields hold the\n10 subjects'),
+               ('Supervisors', 'their turnover\nexplains most\nthematic change')]
     column = 15.7 / 5
     for index, (headline, label) in enumerate(results):
         x = 0.15 + column / 2 + index * column
@@ -117,11 +117,6 @@ def action(ax, x, y, width, height, label, notebook):
     notebook_top = y - height / 2 + 0.15 + 0.31 * (notebook.count('\n') + 1)
     text(ax, x, (y + height / 2 + notebook_top) / 2, label, fontsize=8.5, va='center')
     text(ax, x, y - height / 2 + 0.15, notebook, fontsize=8, color=INK_SECONDARY, va='bottom')
-
-
-def decision(ax, x, y, size=0.3):
-    points = [(x - size, y), (x, y + size), (x + size, y), (x, y - size)]
-    ax.add_patch(Polygon(points, closed=True, facecolor='white', edgecolor=INK, linewidth=0.9))
 
 
 def initial_node(ax, x, y):
@@ -145,7 +140,7 @@ def activity_diagram():
         (4.8, 2.5, 'Fit models\n(grid, 3 inputs,\n5 seeds)', '03_topic_models,\n04_topicgpt'),
         (8.0, 3.3, 'Build reference\ncorpora', '05a_reference_corpora'),
         (11.2, 2.5, 'Score every run', '05b_evaluation'),
-        (14.3, 3.1, 'Choose setting\nper model\n(highest NPMI,\ndiversity ≥ 0.7)', '05b_evaluation'),
+        (14.3, 3.1, 'Choose setting\n(highest NPMI,\ndiversity ≥ 0.7,\n≥ 5 topics)', '05b_evaluation'),
     ]
     arrow(ax, (0.5, top), (first_row[0][0] - first_row[0][1] / 2, top))
     for index, (x, width, label, notebook) in enumerate(first_row):
@@ -154,30 +149,18 @@ def activity_diagram():
             following = first_row[index + 1]
             arrow(ax, (x + width / 2, top), (following[0] - following[1] / 2, top))
 
-    choose_model_x = 14.3
-    decision_x, merge_x = 12.0, 10.3
-    freeze_x, tag_x, compare_x = 8.35, 5.3, 2.1
-    action(ax, choose_model_x, middle, 3.1, height, 'Choose model per\ninput, then input\n(lowest mean rank)',
-           '05b_evaluation')
-    decision(ax, decision_x, middle)
-    decision(ax, merge_x, middle)
-    action(ax, freeze_x, middle, 2.6, height, 'Freeze it,\nmost typical seed', '05b_evaluation')
+    choose_model_x, choose_input_x = 14.3, 11.0
+    freeze_x, tag_x, compare_x = 8.15, 5.3, 2.1
+    action(ax, choose_model_x, middle, 3.1, height, 'Choose model per\ninput (lowest\nmean rank)', '05b_evaluation')
+    action(ax, choose_input_x, middle, 2.9, height, 'Choose input\n(winners covering\n≥ 90% of works)', '05b_evaluation')
+    action(ax, freeze_x, middle, 2.4, height, 'Freeze it,\nmost typical\nseed', '05b_evaluation')
     action(ax, tag_x, middle, 2.9, height, 'Tag works with\nOpenAlex (local\nand online)', '06a_openalex_tags')
     action(ax, compare_x, middle, 2.9, height, 'Compare with\nOpenAlex topics', '06b_local_global')
     arrow(ax, (choose_model_x, top - first_height / 2), (choose_model_x, middle + half_height))
-    arrow(ax, (choose_model_x - 1.55, middle), (decision_x + 0.3, middle))
-    arrow(ax, (decision_x - 0.3, middle), (merge_x + 0.3, middle))
-    text(ax, (decision_x + merge_x) / 2, middle + 0.4, "[rule's choice\ncovers all works\nand is detailed]",
-         fontsize=8, va='bottom')
-    arrow(ax, (merge_x - 0.3, middle), (freeze_x + 1.3, middle))
-    arrow(ax, (freeze_x - 1.3, middle), (tag_x + 1.45, middle))
+    arrow(ax, (choose_model_x - 1.55, middle), (choose_input_x + 1.45, middle))
+    arrow(ax, (choose_input_x - 1.45, middle), (freeze_x + 1.2, middle))
+    arrow(ax, (freeze_x - 1.2, middle), (tag_x + 1.45, middle))
     arrow(ax, (tag_x - 1.45, middle), (compare_x + 1.45, middle))
-
-    authors_x = 11.15
-    action(ax, authors_x, bottom, 2.8, height, 'Authors choose\nthe next winner\n(English NMF)', '05b_evaluation')
-    arrow(ax, (decision_x, middle - 0.3), (decision_x, bottom + half_height))
-    text(ax, decision_x + 0.12, (middle + bottom) / 2, '[else]', fontsize=8, ha='left')
-    arrow(ax, (merge_x, bottom + half_height), (merge_x, middle - 0.3))
 
     trends_x, cards_x, end_x = 2.1, 5.3, 7.7
     action(ax, trends_x, bottom, 2.9, height, 'Trends in the world\nand in Brazil', '06c_trends')
