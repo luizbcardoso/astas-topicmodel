@@ -1,5 +1,15 @@
 # Mapping the research lines of a graduate program with topic models, language models and the OpenAlex classifier: 244 nanoscience theses and dissertations
 
+Luiz Batista Cardoso · Mauricio Pereira Braga · Gabriel Azenha Fachim · William Leonardo da Silva · Mirkos Ortiz Martins
+
+Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil
+
+Luiz Batista Cardoso (corresponding author), luiz.bcardoso@ufn.edu.br, https://orcid.org/0009-0003-7344-4008
+Mauricio Pereira Braga, mauricio.pereira@ufn.edu.br, https://orcid.org/0009-0003-4346-5836
+Gabriel Azenha Fachim, gabriel.afachim@ufn.edu.br, https://orcid.org/0009-0002-8511-4025
+William Leonardo da Silva, w.silva@ufn.edu.br, https://orcid.org/0000-0002-7804-9678
+Mirkos Ortiz Martins, mirkos@ufn.edu.br, https://orcid.org/0000-0002-3983-1624
+
 ## Abstract
 
 Graduate programs keep their dissertations and theses in digital libraries, but what they study is rarely summarized, and such documents are seldom indexed by the databases that classify research worldwide. This study asked which topic model gives a useful and stable map of a small collection of theses, whether the source text changes that map, whether language models can name and check its groups, and where the program stands in world research. The case was a Brazilian nanoscience program with 244 works defended from 2008 to 2026. Eight topic models were run 753 times on three kinds of input and scored with the same measures. A ranking rule, revised once after a first round, chose non-negative matrix factorization with ten topics on the English abstracts, first in all 15 variants of the ranking, with the embedding-based BERTopic close behind. Portuguese abstracts and full-text sections moved some works between topics but kept the same subjects. Local language models wrote labels that put 68 to 70% of the theses back in place, and two of them agreed closely when sorting each one by nanosystem and application. The classifier of the open database OpenAlex, run on a desktop computer, matched its online service for 235 of the 244 works and spread them over 92 topics in 17 fields. There was no evidence that the program followed world trends, and its changes matched the arrival and departure of supervisors, although few of them were active throughout. Every step used free tools.
@@ -10,7 +20,7 @@ Graduate programs keep their dissertations and theses in digital libraries, but 
 
 In the context of academic research, graduate programs record their dissertations and theses in digital libraries. In Brazil, these libraries feed a national catalog, and each record carries the title, the abstracts, the supervisors and the full text of the work. Read one at a time, the records serve whoever looks for a specific study. Taken together, they could also show what a program studies, how its subjects change and where they stand in world research, questions that matter to the program, to its evaluators and to students choosing where to apply.
 
-The case of this study is the graduate program in Nanosciences of Universidade Franciscana, in southern Brazil, whose first master's dissertation was defended in 2008 and first doctoral thesis in 2015. A previous study by the authors gathered and cleaned its records into 244 distinct works. Their keywords cannot describe its subjects, since 81% of the 655 distinct English keywords appear in a single work. The records also carry a research line, but that field holds a few broad areas of the national funding agencies, such as 'Interdisciplinar' or an engineering code. A summary must therefore come from the texts themselves.
+The case of this study is the graduate program in Nanosciences of Universidade Franciscana, in southern Brazil, whose first master's dissertation was defended in 2008 and first doctoral thesis in 2015. A companion study by the same authors, submitted for publication, gathered and cleaned its records into 244 distinct works. Their keywords cannot describe its subjects, since 81% of the 655 distinct English keywords appear in a single work. The records also carry a research line, but that field holds a few broad areas of the national funding agencies, such as 'Interdisciplinar' or an engineering code. A summary must therefore come from the texts themselves.
 
 Topic modeling is the usual way to find subjects in a collection of texts without reading every one. A model groups documents that use similar words and describes each group by its most typical words (Blei, 2012). Some models count words, some group texts by their meaning, and the newest ask a large language model, the kind of system behind conversational assistants, to write the topics. Comparisons disagree on which works best, and most use thousands of documents (Egger & Yu, 2022; Rüdiger et al., 2022; Lamirel et al., 2026), while a single program has a few hundred.
 
