@@ -76,6 +76,7 @@ Check the page count in the Word render (the journal's tool), not LibreOffice, w
 ## 7. Objectives and conclusion
 
 - The introduction states "The general objective of this work was …", then "The specific objectives were i) …, ii) …". Each specific objective must map to a section where it is done.
+- **The conclusion is text only.** No figure, table, diagram or equation in the conclusions; future work is described in plain sentences, short and to the point ("Future work will improve on the … and apply … to …", then first, second, third).
 - The conclusion opens with an overview stated in achieved numbers: "This paper presented a … that …", then how many items, from when, snapshot date, what came out and how it contrasts with what the source showed. No author wishes and no repeated reasons.
 - Then "the general objective was achieved, and so were the specific ones", briefly closing each one. Then why the result is reliable, then future work as i), ii), iii).
 

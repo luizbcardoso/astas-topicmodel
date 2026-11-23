@@ -23,6 +23,10 @@ Luiz found that a reader outside topic modeling could not see what the paper fou
 
 The three areas are visible as separate clouds on the map, and the OpenAlex fields cut across them: Materials Science appears in the health area too (18 works), Medicine in all three. The area names were given by reading the labels of their lines; they are a reading aid, not a result of a model.
 
+## Not used in the paper
+
+`diagram3_future` (the reuse pipeline) was drawn for the conclusions, but on 2026-11-23 Luiz set the rule that conclusions are text only, so future work is written in prose. The diagram is kept for the dissertation or a presentation.
+
 ## Limits
 
 UMAP distances between clouds are not exact; the map is a picture of the vectors, not the NMF model itself, and the areas come from the same vectors. Cutting the tree at three groups was chosen for reading; at four, liposomes (line 9) become an area of their own.
