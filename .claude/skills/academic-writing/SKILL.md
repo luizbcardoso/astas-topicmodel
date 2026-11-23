@@ -41,6 +41,10 @@ Supporting files:
   - Hyphenated jargon compounds ('word-count', 'meaning-based', 'language-model') in prose for a general reader.
   - Claims that compare with something the paper did not measure, or measured only roughly. Name what was compared ('worldwide publications on the matching OpenAlex topics', not 'world trends').
 
+- **Depth where it matters, plain where most people read.** Introduction, abstract and conclusion are short, plain and flowing, with few numbers and no method jargon. Methods and results may go into the weeds (settings, measures, values), but each paragraph still opens with a plain sentence saying what it shows and why it matters, and closes with a bridge.
+- **One idea per sentence.** Split sentences with more than two commas of asides; put the subject and verb early; avoid long noun stacks ('the full-text section rules input').
+- **Keywords are plain terms a reader would search**, not method names ('Text mining', not 'Non-negative matrix factorization'), and repeat no word or concept of the title.
+
 ## 3. Every claim is backed
 
 - **No unbacked affirmative claims.** A general statement ("every university…", "one of the most used…", "the most varied history") needs a reference or this work's own data. Otherwise hedge to what was observed ("the deposit dates show…", "which suggests…") or cut it.
