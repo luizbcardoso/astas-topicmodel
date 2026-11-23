@@ -82,9 +82,9 @@ def graphical_abstract():
     y = 7.3 - height / 2
     steps = [
         (2.9, 'Corpus', '244 theses and\ndissertations,\n2008 to 2026\n\nEnglish abstracts;\nPortuguese\nabstracts and\nfull-text sections\nas checks'),
-        (3.1, 'Six model families', 'LDA, NMF,\nBERTopic (k-means,\nHDBSCAN), Top2Vec,\nFASTopic, TopicGPT\n\ngrid of settings,\n5 runs each'),
+        (3.1, 'Six models', 'LDA, NMF,\nBERTopic (k-means,\nHDBSCAN), Top2Vec,\nFASTopic, TopicGPT\n\ngrid of settings,\n5 runs each'),
         (3.1, 'Same measures', 'coherence (also on\n18,400 OpenAlex\nabstracts),\ndiversity, coverage,\nstability, agreement\nwith supervisors\n\ntwo language\nmodels as raters'),
-        (2.4, 'Freeze, check', 'NMF,\n10 topics\n\nlabels, checks\nand facets by\nlocal language\nmodels'),
+        (2.4, 'Choose, check', 'NMF,\n10 topics\n\nlabels, checks\nand facets by\nlocal language\nmodels'),
         (3.15, 'In OpenAlex', 'OpenAlex classifier\nrun locally on a\ngraphics card\n(same topic as the\nonline service for\n96% of works)\n\nworld and Brazil\ntrends, 2008 to 2025'),
     ]
     total = sum(step[0] for step in steps) + gap * (len(steps) - 1)
@@ -99,16 +99,16 @@ def graphical_abstract():
     ax.add_patch(FancyBboxPatch((0.15, 0.1), 15.7, 2.5, boxstyle='round,pad=0,rounding_size=0.2',
                                 facecolor='white', edgecolor=INK_SECONDARY, linewidth=0.8))
     text(ax, 0.45, 2.25, 'Main results', ha='left', fontsize=9.5, fontweight='bold')
-    results = [('NMF', 'stable, all works\ncovered, readable'),
-               ('Newer models', 'not better on\n244 texts'),
-               ('Text', 'language and PDF\nmove borders,\nnot subjects'),
-               ('OpenAlex', '244 works in\n92 topics and\n17 fields'),
-               ('Supervisors', 'their turnover\nexplains most\nthematic change')]
+    results = [('NMF, 10 lines', 'first in all 15\nrankings, same map\non every run'),
+               ('Labels', 'put 68 to 70% of\nworks back in\ntheir line'),
+               ('Facets', 'carbon nanotubes\n19 to 1 works,\nnanoemulsions 0 to 13'),
+               ('OpenAlex', 'free local copy, same\ntopic for 235 of 244;\n92 topics, 17 fields'),
+               ('Supervisors', 'their turnover\nmatches the change\nof subjects')]
     column = 15.7 / 5
     for index, (headline, label) in enumerate(results):
         x = 0.15 + column / 2 + index * column
-        text(ax, x, 1.55, headline, fontsize=11, fontweight='bold', color=ACCENT)
-        text(ax, x, 1.15, label, fontsize=8, color=INK_SECONDARY, va='top')
+        text(ax, x, 1.6, headline, fontsize=10.5, fontweight='bold', color=ACCENT)
+        text(ax, x, 1.25, label, fontsize=8, color=INK, va='top')
     save_figure(fig, 'diagram1_graphical_abstract')
 
 
@@ -172,5 +172,56 @@ def activity_diagram():
     save_figure(fig, 'diagram2_activity')
 
 
+def future_pipeline():
+    fig, ax = new_canvas(16, 5.6)
+    height, gap, width = 2.75, 0.24, 2.33
+    y = 5.3 - height / 2
+    steps = [
+        ('Gather', 'records of each\nprogram from the\nrepository,\nduplicates\nremoved'),
+        ('Extract', 'abstracts in two\nlanguages and\nsections of the\nfull texts'),
+        ('Map', 'NMF on the\nEnglish abstracts;\nBERTopic and\ncombined vectors\nas checks'),
+        ('Describe', 'labels and facets\nby local language\nmodels, quoting\nthe text'),
+        ('Place', 'OpenAlex\nclassifier, local\nor with one\nAPI key;\nworld trends'),
+        ('Show', 'an interactive\ntool with the map,\nlines, facets\nand trends'),
+    ]
+    total = width * len(steps) + gap * (len(steps) - 1)
+    left = (16 - total) / 2
+    centers = []
+    for index, (heading, body) in enumerate(steps):
+        x = left + width / 2
+        centers.append(x)
+        numbered_step(ax, x, y, width, height, index + 1, heading, body)
+        if index < len(steps) - 1:
+            arrow(ax, (left + width + 0.02, y), (left + width + gap - 0.02, y))
+        left = left + width + gap
+    # The last step is planned: dashed white box drawn over the solid one
+    ax.add_patch(FancyBboxPatch((centers[5] - width / 2, y - height / 2), width, height,
+                                boxstyle='round,pad=0,rounding_size=0.25', facecolor='white',
+                                edgecolor=ACCENT, linewidth=0.9, linestyle='--'))
+    top = y + height / 2
+    text(ax, centers[5], top - 0.45, steps[5][0], fontsize=9, fontweight='bold', color=ACCENT)
+    text(ax, centers[5], top - 0.8, steps[5][1], fontsize=8, va='top')
+    ax.add_patch(Circle((centers[5] - width / 2, top), 0.24, facecolor=ACCENT, edgecolor='none'))
+    text(ax, centers[5] - width / 2, top, '6', color='white', fontsize=9, fontweight='bold')
+    bottom = y - height / 2
+    text(ax, centers[0], bottom - 0.3, 'companion study', fontsize=8, color=INK_SECONDARY, style='italic')
+    text(ax, (centers[1] + centers[4]) / 2, bottom - 0.3, 'this study', fontsize=8, color=INK_SECONDARY,
+         style='italic')
+    text(ax, centers[5], bottom - 0.3, 'planned', fontsize=8, color=INK_SECONDARY, style='italic')
+
+    loop_top = 1.35
+    ax.add_patch(FancyBboxPatch((centers[2] - width / 2, 0.1), centers[5] - centers[2] + width, loop_top - 0.1,
+                                boxstyle='round,pad=0,rounding_size=0.2', facecolor='white',
+                                edgecolor=ACCENT, linewidth=0.9, linestyle='--'))
+    text(ax, (centers[2] + centers[5]) / 2, 0.725,
+         'Members of the program check the labels and facets,\nchoose the number of lines and revise the lists',
+         fontsize=8.5, color=INK)
+    arrow(ax, (centers[5], bottom - 0.55), (centers[5], loop_top))
+    arrow(ax, (centers[2], loop_top), (centers[2], bottom - 0.05))
+    arrow(ax, (centers[3], loop_top), (centers[3], bottom - 0.05))
+    save_figure(fig, 'diagram3_future')
+
+
 graphical_abstract()
 activity_diagram()
+future_pipeline()
