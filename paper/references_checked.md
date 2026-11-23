@@ -130,3 +130,5 @@ Status: **OK** means it exists and matches the description in the task or in doc
 - Thelwall, M., & Pinfield, S. (2024). The accuracy of field classifications for journals in Scopus. *Scientometrics, 129*(2), 1097–1117. https://doi.org/10.1007/s11192-023-04901-4. Scopus journal fields often do not match the articles' titles and abstracts, and how often varies sharply by field. It supports treating any global classification (ASJC, OpenAlex) as a reference, not ground truth.
 
 No topic-modeling study of nanoscience theses, and none comparing a graduate programme's topics with OpenAlex topics, was found in Scientometrics, JASIST, QSS or the Journal of Informetrics. This is a gap the paper can claim, with the caveat that the search was not exhaustive.
+
+- Cardoso et al. (2026), preprint of the pipeline paper (submitted to Disciplinarum Scientia, not published). DOI 10.13140/RG.2.2.15334.59204 resolves (HTTP 302 on 2026-11-23); DataCite metadata not yet available, title taken from /home/lb/astas-minimal/paper/paper.md.
