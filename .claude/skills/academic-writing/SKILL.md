@@ -32,6 +32,15 @@ Supporting files:
 - **Pronouns.** Use they/them for people whose pronouns are unknown.
 - **One font only.** No monospace (backticks) for commands, fields, file names or examples, in the text, tables or diagrams that are not pictures. Write them in the body font between single quotes: 'ListRecords', 'Rech , Virginia'. `scripts/check_prose.py` flags backticks.
 
+- **Red flags of robotic text.** Rewrite on sight:
+  - Fancy or archaic verbs and connectors: 'draws', 'delves', 'unveils', 'sheds light', 'leverages', 'harnesses', 'underscores', 'thus' at the start of a clause. Prefer 'shows', 'describes', 'uses', 'therefore', or no connector.
+  - Inflated nouns and adjectives: 'landscape', 'tapestry', 'realm', 'pivotal', 'crucial', 'robust', 'seamless', 'comprehensive', 'novel'.
+  - Metaphors for a measurement: 'put the theses back in place'. Say what was measured ('given only the names, the models assigned most theses to the same line').
+  - Changes with no start or end: 'a move toward X'. Give from what, to what and between which periods.
+  - Triplets for rhythm ('A, B and C') when only one item matters, and 'not only … but also'.
+  - Hyphenated jargon compounds ('word-count', 'meaning-based', 'language-model') in prose for a general reader.
+  - Claims that compare with something the paper did not measure, or measured only roughly. Name what was compared ('worldwide publications on the matching OpenAlex topics', not 'world trends').
+
 ## 3. Every claim is backed
 
 - **No unbacked affirmative claims.** A general statement ("every university…", "one of the most used…", "the most varied history") needs a reference or this work's own data. Otherwise hedge to what was observed ("the deposit dates show…", "which suggests…") or cut it.
