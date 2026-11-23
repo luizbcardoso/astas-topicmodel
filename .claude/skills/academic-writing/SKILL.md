@@ -66,6 +66,7 @@ Supporting files:
 - Each validation result is said in a sentence a reader can follow (what was compared, with what, and what it showed), and each number connects to the sentence before it. Include what the analysis revealed, not only the cleaning.
 - Limits come from the journal's author guidelines ("Diretrizes para Autores" / "Normas"), not only the template; read both. Disciplinarum Scientia NT: abstract at most 250 words (no character limit), with objective, method, results and conclusion; title at most two lines in each language; article at most 15 pages including figures and tables (20 for a review).
 - Keywords: 3 to 5, short (one or two words) and specific to the work, comma-separated, in alphabetical order in each language, ending with a period.
+- **The abstract tells what was found, in plain words.** No method jargon or hyphenated compounds ('word-count', 'meaning-based', 'language-model'); explain a method in a short clause if needed ('topic models, which group texts that share words or meaning'). Give what each approach found, how the views relate and the change over time, with few numbers, then the takeaway and future work.
 - The abstract states the objective explicitly ("The objective of this work was to build …").
 - Every acronym is spelled out at its first use in the body, with the acronym in parentheses (PDF, UML, HTTP, CNPq, SQL), even when it seems common.
 
