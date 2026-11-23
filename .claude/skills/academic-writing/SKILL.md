@@ -38,6 +38,7 @@ Supporting files:
 - **Every citation must support its sentence.** Do not cite documentation for something it does not say.
 - **Claims at the strength of the evidence.** "Still labeled as restricted", not "still closed", when only the label was checked. "Its decisions agreed with", not "confirmed", for indirect checks.
 - **Neutral toward the source.** The source is not "bad" or "full of errors"; it serves its own purpose (one page per work) and needs care when used as a whole. Say "inconsistencies", "deposited twice", "come from the deposits", never "the problem is in the library itself", "a poorer copy" or "a filing error of the repository". Frame what the work adds as analysis the source does not present, not as fixing its failures.
+- **Every measure says which way is better.** Each time a score is given (coherence, kappa, AMI, rank, correlation, log ratio…), say in plain words whether higher or lower is better, or what 0 and 1 mean ("0.65, where 1 is perfect and 0 chance"). Do the same in table captions (a "Better" column or a note), figure captions and axis labels ("higher is better", "← fell · grew →"), so a reader who does not know the measure can still read the plot.
 - **Every number is checked** against the docs and data of the repo. Same quantity, same unit everywhere (records vs works).
 - **The text matches the figure as it is now.** After changing a plot, remove sentences about details it no longer shows.
 
