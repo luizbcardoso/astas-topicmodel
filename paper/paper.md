@@ -143,7 +143,7 @@ Finally, every grouping of the works was compared with every other through AMI, 
 
 ### 3.7 Computing environment
 
-All the work ran on one desktop computer with an Intel Core i7-13700 processor, an NVIDIA RTX A4000 graphics card with 16 GB of memory and from 7.8 to 11 GB of memory for Linux inside Windows (WSL2). The graphics card computed the embeddings, served Qwen3-14B and Gemma 4 through Ollama 0.33.3 and ran the OpenAlex classifier, which needs about 25 GB in 16-bit numbers and took 8.3 GB in 8 bits. The grid of 750 runs took 33 minutes and each TopicGPT run about an hour. Every tool and model was free and ran locally, except the OpenAlex service, whose cost, about US$2.5 for the tags, stayed within its free daily allowance.
+All the work ran on one desktop computer with an Intel Core i7-13700 processor, an NVIDIA RTX A4000 graphics card with 16 GB of memory and 12 GB of RAM for Linux inside Windows (WSL2) running Ubuntu 26.04 LTS. The graphics card computed the embeddings, served Qwen3-14B and Gemma 4 through Ollama 0.33.3 and ran the OpenAlex classifier, which needs about 25 GB in 16-bit numbers and took 8.3 GB in 8 bits. The grid of 750 runs took 33 minutes and each TopicGPT run about an hour. Every tool and model was free and ran locally, except the OpenAlex service, whose cost, about US$2.5 for the tags, stayed within its free daily allowance.
 
 ## 4 Results and discussion
 
