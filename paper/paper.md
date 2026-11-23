@@ -1,20 +1,24 @@
-# Mapping the research lines of a graduate program with topic models, language models and the OpenAlex classifier: 244 nanoscience theses and dissertations
+# Automatic Mapping of Research Lines on Nanosciences Literature with Topic Modeling, LLMs and the OpenAlex classifier¹
 
-Luiz Batista Cardoso · Mauricio Pereira Braga · Gabriel Azenha Fachim · William Leonardo da Silva · Mirkos Ortiz Martins
+Luiz Batista Cardoso², Mauricio Pereira Braga³, Gabriel Azenha Fachim⁴, William Leonardo da Silva⁵ and Mirkos Ortiz Martins⁶
 
-Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil
+¹ Research work developed in the Graduate Program in Nanosciences of Universidade Franciscana, part of the first author's dissertation, built on the records gathered by Cardoso et al. (2026, preprint submitted for publication).
 
-Luiz Batista Cardoso (corresponding author), luiz.bcardoso@ufn.edu.br, https://orcid.org/0009-0003-7344-4008
-Mauricio Pereira Braga, mauricio.pereira@ufn.edu.br, https://orcid.org/0009-0003-4346-5836
-Gabriel Azenha Fachim, gabriel.afachim@ufn.edu.br, https://orcid.org/0009-0002-8511-4025
-William Leonardo da Silva, w.silva@ufn.edu.br, https://orcid.org/0000-0002-7804-9678
-Mirkos Ortiz Martins, mirkos@ufn.edu.br, https://orcid.org/0000-0002-3983-1624
+² Graduate student, Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil. Corresponding author. E-mail: luiz.bcardoso@ufn.edu.br. ORCID: https://orcid.org/0009-0003-7344-4008
+
+³ Graduate student, Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil. E-mail: mauricio.pereira@ufn.edu.br. ORCID: https://orcid.org/0009-0003-4346-5836
+
+⁴ Graduate student, Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil. E-mail: gabriel.afachim@ufn.edu.br. ORCID: https://orcid.org/0009-0002-8511-4025
+
+⁵ Professor, Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil. E-mail: w.silva@ufn.edu.br. ORCID: https://orcid.org/0000-0002-7804-9678
+
+⁶ Professor, Graduate Program in Nanosciences, Universidade Franciscana, Santa Maria, RS, Brazil. E-mail: mirkos@ufn.edu.br. ORCID: https://orcid.org/0000-0002-3983-1624
 
 ## Abstract
 
-Graduate programs keep their dissertations and theses in digital libraries, but what they study is rarely summarized, and such documents are seldom indexed by the databases that classify research worldwide. This study asked which topic model gives a useful and stable map of a small collection of theses, whether the source text changes that map, whether language models can name and check its groups, and where the program stands in world research. The case was a Brazilian nanoscience program with 244 works defended from 2008 to 2026. Eight topic models were run 753 times on three kinds of input and scored with the same measures. A ranking rule, revised once after a first round, chose non-negative matrix factorization with ten topics on the English abstracts, first in all 15 variants of the ranking, with the embedding-based BERTopic close behind. Portuguese abstracts and full-text sections moved some works between topics but kept the same subjects. The ten lines fall into three areas, formulations for health, nanomaterials and their uses, and cancer bioinformatics. Local language models wrote labels that put 68 to 70% of the theses back in place, and two of them agreed closely when sorting each one by nanosystem and application, which showed a shift from carbon nanotubes toward lipid carriers, nanoemulsions and water treatment. The classifier of the open database OpenAlex, run on a desktop computer, matched its online service for 235 of the 244 works and spread them over 92 topics in 17 fields. There was no evidence that the program followed world trends, and its changes matched the arrival and departure of supervisors, although few of them were active throughout. Every step used free tools.
+Brazilian graduate programs keep their theses in digital libraries, but what each program studies is seldom summarized, and these works rarely reach the databases that classify world research. Following the extraction of the records of the Graduate Program in Nanosciences of Universidade Franciscana, 244 works defended from 2008 to 2026, this study investigated how to map its research lines with topic models guided and checked by local language models, and compared them with the classification of the open database OpenAlex. Eight methods were run 753 times on abstracts in two languages and on full-text sections, scored with the same measures. A fixed ranking rule chose non-negative matrix factorization with ten topics on the English abstracts, identical on every run. The ten lines form three areas, formulations for health, nanomaterials and their uses, and cancer bioinformatics. Labels written by language models put 68 to 70% of the theses back in their line, and sorting each work by nanosystem and application revealed a shift from carbon nanotubes toward lipid carriers, nanoemulsions and water treatment. The OpenAlex classifier, run on a desktop computer, matched its online service for 235 of the 244 works but spread them over 92 topics in 17 fields, across the local grouping, and its subjects changed with the turnover of supervisors more than with world trends. Topic modeling gives the program's own map, and OpenAlex places it in world research. Future work will validate the map with the program's members and apply the pipeline to other programs.
 
-**Keywords:** Graduate programs, Nanoscience, Non-negative matrix factorization, Research classification, Science mapping
+**Keywords:** Brazil, Graduate programs, Non-negative matrix factorization, Text mining, Theses and dissertations
 
 ## 1 Introduction
 
