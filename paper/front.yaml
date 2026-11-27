@@ -1,0 +1,35 @@
+# Front matter for the LaTeX build (springer-latex skill). The title and abstract come from paper.md.
+short_title: Research lines of a nanosciences graduate program
+affiliations:
+  - orgdiv: Graduate Program in Nanosciences
+    orgname: Universidade Franciscana
+    city: Santa Maria
+    state: RS
+    country: Brazil
+authors:
+  - first: Luiz Batista
+    last: Cardoso
+    email: luiz.bcardoso@ufn.edu.br
+    orcid: 0009-0003-7344-4008
+    affiliations: [1]
+    corresponding: true
+  - first: Mauricio Pereira
+    last: Braga
+    email: mauricio.pereira@ufn.edu.br
+    orcid: 0009-0003-4346-5836
+    affiliations: [1]
+  - first: Gabriel Azenha
+    last: Fachim
+    email: gabriel.afachim@ufn.edu.br
+    orcid: 0009-0002-8511-4025
+    affiliations: [1]
+  - first: William Leonardo
+    last: da Silva
+    email: w.silva@ufn.edu.br
+    orcid: 0000-0002-7804-9678
+    affiliations: [1]
+  - first: Mirkos Ortiz
+    last: Martins
+    email: mirkos@ufn.edu.br
+    orcid: 0000-0002-3983-1624
+    affiliations: [1]
