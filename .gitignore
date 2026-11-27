@@ -5,3 +5,6 @@ __pycache__/
 logs/
 .ipynb_checkpoints/
 external/
+
+# Built by the springer-latex skill (rebuilt from paper.md)
+/paper/latex/

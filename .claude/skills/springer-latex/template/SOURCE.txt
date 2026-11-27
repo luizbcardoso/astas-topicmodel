@@ -1,0 +1,4 @@
+Springer Nature LaTeX template
+URL: https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12
+Downloaded: 2026-11-27
+Files: sn-apacite.bst, sn-article-sample.tex, sn-jnl.cls, user-manual.pdf
